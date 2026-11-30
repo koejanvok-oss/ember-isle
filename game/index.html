@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Isle — Survive the Wild</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-shell">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="hud-top">
+      <div id="day-clock">
+        <span id="day-label">Day 1</span>
+        <span id="clock-face" title="Time of day">☀</span>
+        <span id="weather-label">Clear</span>
+      </div>
+      <div id="vitals">
+        <div class="vital"><span class="vital-icon">♥</span><div class="bar"><div id="health-fill"></div></div><span id="health-num">100</span></div>
+        <div class="vital"><span class="vital-icon">🍖</span><div class="bar"><div id="hunger-fill"></div></div><span id="hunger-num">100</span></div>
+        <div class="vital"><span class="vital-icon">🔥</span><div class="bar"><div id="warmth-fill"></div></div><span id="warmth-num">100</span></div>
+      </div>
+      <div id="objective">Survive 3 days on Ember Isle</div>
+    </div>
+
+    <div id="toast"></div>
+
+    <div id="hud-bottom">
+      <div id="inventory"></div>
+      <div id="craft-bar"></div>
+      <div id="hint">WASD move · E gather · Click chop / fight · Q eat · F feed fire · 1–6 craft</div>
+    </div>
+  </div>
+
+  <div id="title-screen">
+    <h1>EMBER ISLE</h1>
+    <p class="tagline">Shipwrecked. Alone. Three days to dawn.</p>
+    <p class="story">Your skiff broke on the reef and the tide left you on Ember Isle.
+      Gather wood, stone and berries by day. Build a campfire and a shelter before dark —
+      when the sun goes down the <b>gloom wolves</b> come out, and the cold bites.
+      Feed the fire with wood, cook your food, and live to see Day 4.</p>
+    <div class="controls">
+      <div><b>WASD / arrows</b> — move</div>
+      <div><b>E or click</b> — gather / chop / attack</div>
+      <div><b>Q</b> — eat berries or cooked meat</div>
+      <div><b>F</b> — feed wood to a nearby fire</div>
+      <div><b>1–6</b> — craft (click the recipe too)</div>
+    </div>
+    <button id="start-btn">Begin — Day 1</button>
+    <p class="foot">An original survival game. No two islands are alike.</p>
+  </div>
+
+  <div id="end-screen" class="hidden">
+    <h1 id="end-title">You survived!</h1>
+    <p id="end-text"></p>
+    <p id="end-stats"></p>
+    <button id="restart-btn">Play again</button>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
