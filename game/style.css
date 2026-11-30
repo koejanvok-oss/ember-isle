@@ -1,0 +1,120 @@
+/* Ember Isle — HUD and screens in the same hand-drawn island art as the world. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #101a14; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  color: #f3e9c8;
+  overflow: hidden;
+}
+#game-shell {
+  position: relative;
+  width: 1280px; height: 720px;
+  margin: 0 auto;
+  background: #1c2b1e;
+  box-shadow: 0 0 60px rgba(0,0,0,.6);
+}
+#game { display: block; width: 1280px; height: 720px; image-rendering: auto; }
+.hidden { display: none !important; }
+
+/* ---- HUD ---- */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#hud-top {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 10px 14px;
+}
+#day-clock, #vitals, #objective {
+  background: rgba(24, 32, 20, .78);
+  border: 2px solid #8a6b3f;
+  border-radius: 10px;
+  padding: 8px 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.45);
+}
+#day-clock { font-size: 18px; font-weight: bold; letter-spacing: .5px; }
+#day-clock #clock-face { font-size: 22px; margin: 0 6px; }
+#weather-label { font-size: 13px; color: #cfe3ff; font-weight: normal; }
+#vitals { display: flex; flex-direction: column; gap: 5px; min-width: 260px; }
+.vital { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: bold; }
+.vital-icon { width: 22px; text-align: center; font-size: 16px; }
+.bar {
+  flex: 1; height: 13px; background: #2c2417; border: 1px solid #6b5636;
+  border-radius: 7px; overflow: hidden;
+}
+.bar > div { height: 100%; border-radius: 6px; transition: width .25s; }
+#health-fill { background: linear-gradient(#ff7a6b, #d43a2a); width: 100%; }
+#hunger-fill { background: linear-gradient(#ffc46b, #e08a1e); width: 100%; }
+#warmth-fill { background: linear-gradient(#ffb35c, #ff5e1e); width: 100%; }
+#objective { font-size: 13px; max-width: 240px; color: #ffe9a8; line-height: 1.35; }
+
+#toast {
+  position: absolute; top: 96px; left: 50%; transform: translateX(-50%);
+  background: rgba(24, 32, 20, .85); border: 2px solid #8a6b3f; border-radius: 8px;
+  padding: 7px 16px; font-size: 16px; font-weight: bold; color: #ffe9a8;
+  opacity: 0; transition: opacity .3s; white-space: nowrap;
+}
+#toast.show { opacity: 1; }
+
+#hud-bottom {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 10px 14px 12px;
+}
+#inventory {
+  display: flex; gap: 8px; pointer-events: auto;
+}
+.inv-slot {
+  width: 62px; background: rgba(24, 32, 20, .82); border: 2px solid #8a6b3f;
+  border-radius: 9px; padding: 4px 2px 3px; text-align: center;
+  font-size: 11px; color: #e8d9a8; cursor: default;
+}
+.inv-slot .ico { font-size: 22px; line-height: 1.1; display: block; }
+.inv-slot .cnt { font-size: 15px; font-weight: bold; color: #fff; }
+.inv-slot.equip { border-color: #ffd76b; box-shadow: 0 0 10px rgba(255, 215, 107, .55); }
+.inv-slot.usable { cursor: pointer; }
+.inv-slot.usable:hover { border-color: #ffd76b; }
+#craft-bar { display: flex; gap: 8px; pointer-events: auto; }
+.recipe {
+  background: rgba(24, 32, 20, .82); border: 2px solid #6b5636; border-radius: 9px;
+  padding: 5px 9px; font-size: 12px; color: #e8d9a8; cursor: pointer; text-align: center;
+  min-width: 104px;
+}
+.recipe b { display: block; font-size: 13px; color: #ffe9a8; }
+.recipe .cost { font-size: 11px; color: #c9b98a; }
+.recipe:hover { border-color: #ffd76b; }
+.recipe.cant { opacity: .45; cursor: not-allowed; }
+.recipe .key {
+  display: inline-block; background: #8a6b3f; color: #fff; border-radius: 4px;
+  padding: 0 5px; margin-right: 4px; font-size: 11px; font-weight: bold;
+}
+#hint { font-size: 12px; color: rgba(243, 233, 200, .75); text-shadow: 0 1px 3px #000; }
+
+/* ---- Title / end screens ---- */
+#title-screen, #end-screen {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 40px 120px;
+  background: radial-gradient(ellipse at 50% 30%, rgba(46, 74, 52, .88), rgba(10, 16, 11, .94));
+}
+#title-screen h1, #end-screen h1 {
+  font-size: 64px; letter-spacing: 10px; color: #ffb35c;
+  text-shadow: 0 0 24px rgba(255, 140, 40, .55), 0 3px 0 #5a2e0e;
+  font-family: Georgia, "Times New Roman", serif;
+}
+#title-screen .tagline { font-size: 19px; color: #ffe9a8; margin: 6px 0 18px; font-style: italic; }
+#title-screen .story { font-size: 16px; line-height: 1.55; max-width: 640px; color: #f3e9c8; }
+#title-screen .controls {
+  display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center;
+  margin: 20px 0; font-size: 14px; color: #d8cba0;
+}
+#title-screen button, #end-screen button {
+  pointer-events: auto; cursor: pointer;
+  font-size: 22px; font-weight: bold; letter-spacing: 1px;
+  color: #2a1a08; background: linear-gradient(#ffd76b, #f59a2e);
+  border: 3px solid #8a6b3f; border-radius: 12px; padding: 12px 34px;
+  box-shadow: 0 4px 0 #5a2e0e, 0 6px 18px rgba(0,0,0,.5);
+}
+#title-screen button:hover, #end-screen button:hover { filter: brightness(1.08); }
+#title-screen button:active, #end-screen button:active { transform: translateY(3px); box-shadow: 0 1px 0 #5a2e0e; }
+#title-screen .foot { margin-top: 16px; font-size: 12px; color: rgba(243, 233, 200, .6); }
+#end-screen p { font-size: 18px; line-height: 1.5; max-width: 560px; margin: 10px 0; }
+#end-screen #end-stats { font-size: 15px; color: #ffe9a8; }
